@@ -245,6 +245,14 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:.8r
 #pg .chd span{text-align:center}
 #pg p.fl{text-align:center!important;margin:1rem 0 0}.fl a{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem 1rem;min-height:36px;border:1.5px solid var(--acc);border-radius:999px;background:var(--card);color:var(--acc);font-size:.86rem;font-weight:600;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}.fl a:hover{background:#fdeaf1;transform:translateY(-1px);box-shadow:0 6px 14px rgba(224,122,158,.18)}.fl a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(min-width:620px){#pg .toc{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}#pg .toc a{grid-column:span 2}#pg .toc a:last-child:nth-child(odd){grid-column:2/span 2}}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}html,body,.wrap,main{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important}body{background:#fff!important}header,footer,.dec,#tb,.tb,#lbx,.bk0,.rdh,.rdz,.rbun{display:none!important}main{padding:0!important}#pg{animation:none!important;box-shadow:none!important;margin:0 auto!important}#pg button{display:none!important}.rds .rdq{display:none!important}.rds .rdi{display:block!important;animation:none!important}img,figure,.stp,.rds,tr,.mt,.ph,.skx,.phone{break-inside:avoid}h2,h3{break-after:avoid}@page{size:A4;margin:10mm}}
+#dk{gap:.15rem!important;padding:.35rem .5rem!important;border-radius:22px!important}
+#dk a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-width:3.7rem!important;height:auto!important;padding:.32rem .45rem .28rem!important;border-radius:15px!important}
+#dk a b{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:700;font-size:.95rem;line-height:1.05;color:var(--acc)}
+#dk a small{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:.64rem;font-weight:500;line-height:1.15;letter-spacing:.01em;white-space:nowrap;color:var(--mut)}
+#dk a:hover{background:#fdeaf1!important}#dk a:hover small{color:var(--acc)}
+#dk a.on{background:var(--acc)!important}#dk a.on b,#dk a.on small{color:#fff}
+@media(max-width:1120px){#dk a small{display:none}#dk a{min-width:2rem!important;padding:.35rem .5rem!important}}
 </style>
 </head>
 <body>
@@ -350,7 +358,7 @@ s.style.cssText=`left:${Math.random()*100}vw;font-size:${14+Math.random()*16}px;
 function deco(){document.querySelectorAll(".dec").forEach(n=>n.remove());const d=document.createElement("div"),S=["✿","🌸","★","♡","✦","✧"];d.className="dec";
 for(let k=0;k<(c?18:28);k++){const s=document.createElement("span");s.textContent=S[k%6];s.style.cssText=`left:${c?(k%2?2+Math.random()*18:80+Math.random()*17):Math.random()*96}%;top:${c?4+Math.random()*88:Math.random()*92}%;font-size:${c?12+Math.random()*16:14+Math.random()*26}px;animation-duration:${3+Math.random()*4}s;animation-delay:${-Math.random()*5}s;opacity:${c?.22+Math.random()*.3:.35+Math.random()*.4}`;d.appendChild(s)}document.body.appendChild(d)}
 const DK=[["Mục lục",1,"☰"],["Lời mở đầu",2,"✿"],...ex.map((e,i)=>[e[0],i+3,"0"+(i+1)]),["Kĩ năng phát triển",9,"07"],["Lời kết",10,"♡"]];
-dk.innerHTML=DK.map(([t,i,l])=>`<a href="#" data-i="${i}" data-t="${t}">${l}</a>`).join("");
+const SH=["Mục lục","Mở đầu","Bài thực hành 1","Bài thực hành 2","Bài thực hành 3","Bài thực hành 4","Bài thực hành 5","Bài thực hành 6","Kĩ năng","Lời kết"];dk.innerHTML=DK.map(([t,i,l],k)=>`<a href="#" data-i="${i}" data-t="${t}"><b>${l}</b><small>${SH[k]}</small></a>`).join("");
 dk.onclick=e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();go(+a.dataset.i)};
 function nv(){dk.classList.toggle("off",c==0);dk.querySelectorAll("a").forEach(a=>a.classList.toggle("on",+a.dataset.i==c))}
 go(0);
